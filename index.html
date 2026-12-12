@@ -1,1 +1,123 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاركة الموقع الجغرافي</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 35px 18px;
+}
+.box {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 420px;
+  margin: auto;
+}
+button {
+  background: #16a34a;
+  color: white;
+  border: 0;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 17px;
+  width: 100%;
+  margin-top: 15px;
+  cursor: pointer;
+}
+p { line-height: 1.8; }
+#result { overflow-wrap: anywhere; }
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<h2>مشاركة الموقع الجغرافي</h2>
+
+<p>
+هذه الصفحة تتيح لك مشاركة موقعك الحالي
+مع أحمد عبر واتساب.
+لن تتم مشاركة موقعك إلا بعد موافقتك.
+</p>
+
+<button onclick="getLocation()">
+السماح بمشاركة موقعي
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function getLocation() {
+
+  const result = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    result.innerText = "المتصفح لا يدعم تحديد الموقع.";
+    return;
+  }
+
+  result.innerText =
+    "يرجى السماح للمتصفح بالوصول إلى موقعك.";
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+      const accuracy =
+        Math.round(position.coords.accuracy);
+
+      const map =
+        "https://www.google.com/maps?q=" + lat + "," + lon;
+
+      result.innerHTML =
+        "<p>تم تحديد موقعك بنجاح.</p>" +
+        "<p>دقة الموقع التقريبية: " +
+        accuracy + " متر</p>" +
+        "<button id='send'>إرسال موقعي عبر واتساب</button>";
+
+      document.getElementById("send").onclick =
+        function() {
+
+          const message =
+            "أوافق على مشاركة موقعي الحالي:\n" +
+            map +
+            "\nدقة الموقع التقريبية: " +
+            accuracy + " متر";
+
+          window.location.href =
+            "https://wa.me/962796916888?text=" +
+            encodeURIComponent(message);
+        };
+    },
+
+    function(error) {
+
+      result.innerText =
+        "تعذر تحديد الموقع. تأكد من السماح بالوصول إلى الموقع.";
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 20000,
+      maximumAge: 0
+    }
+  );
+}
+</script>
+
+</body>
+</html>
+
